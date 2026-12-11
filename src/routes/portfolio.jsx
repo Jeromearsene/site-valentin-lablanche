@@ -22,6 +22,7 @@ import {
 import { FilterBar } from "../components/portfolio/filter-bar";
 import { Card } from "../components/portfolio/card";
 import { ResponsiveImage } from "../components/common/responsive-image";
+import { Carousel } from "../components/common/carousel";
 import { getResponsiveImage } from "../utils/image.utils";
 import { useTitle } from "hoofd/preact";
 
@@ -136,6 +137,10 @@ export function Portfolio() {
     return url.startsWith("img/");
   };
 
+  const isImageGallery = (media) => {
+    return Array.isArray(media) && media.every((url) => isImage(url));
+  };
+
   // Preload YouTube thumbnails on filter change
   useEffect(() => {
     filteredPortfolio.forEach((item) => {
@@ -152,6 +157,19 @@ export function Portfolio() {
 
   function MediaPreview({ media: { media, title, categories } }) {
     const [showIframe, setShowIframe] = useState(false);
+
+    if (isImageGallery(media)) {
+      return (
+        <div className="aspect-video bg-gradient-to-br from-custom-white to-gray-100">
+          <Carousel
+            images={media.map((url) => ({
+              src: getResponsiveImage(url.replace("img/", "")),
+              alt: `Photo de l'expérience : ${title}`,
+            }))}
+          />
+        </div>
+      );
+    }
 
     if (!media) {
       return (
