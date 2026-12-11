@@ -8,6 +8,7 @@ import { getResponsiveImage } from "../utils/image.utils";
 import { SectionWithImage } from "../components/common/section-with-image";
 import { CallToAction } from "../components/common/call-to-action";
 import { Experiences } from "../components/presentation/experiences";
+import { Scenes } from "../components/presentation/scenes";
 import Commentaires from "../components/presentation/commentaires";
 import { useTitle } from "hoofd/preact";
 
@@ -71,6 +72,8 @@ export function Presentation() {
         >
           <Techniques />
         </SectionWithImage>
+
+        <Scenes />
 
         {/* <Experiences /> */}
 

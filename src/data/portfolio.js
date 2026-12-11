@@ -722,7 +722,9 @@ export const PORTFOLIO = [
     title: "Comédie musicale – Abysse Hotel",
     description:
       "Chanteur, danseur et comédien sur la comédie musicale Abysse Hotel à Toulouse, un spectacle mêlant jeu scénique, chorégraphies et chant, dont la première représentation est prévue fin novembre.",
-    media: "img/abysse_hotel",
+    // Un tableau permet d'afficher un carrousel : il suffit d'ajouter les
+    // futures photos du spectacle ici (ex: "img/abysse_hotel-2", ...).
+    media: ["img/abysse_hotel"],
     date: new Date(2026, 1, 0),
     categories: [
       PORTFOLIO_CATEGORIES.PROJECT_TYPES.SCENE,
